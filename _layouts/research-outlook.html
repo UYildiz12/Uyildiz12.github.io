@@ -1,0 +1,47 @@
+---
+---
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
+  <link rel="canonical" href="{{ page.url | replace:'index.html', '' | absolute_url }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} Feed"
+    href="{{ '/feed.xml' | absolute_url }}">
+  {% if site.favicon and site.favicon != "" %}
+  <link rel="shortcut icon" href="{{ site.favicon | relative_url }}" type="image/png" />
+  {% endif %}
+  <!-- Styles -->
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,400i,700,700i%7CNoto+Serif:400,400i,700,700i&display=swap" rel="stylesheet">
+  <link href="{{ '/assets/css/style.css' | relative_url }}" rel="stylesheet">
+  <link href="{{ '/assets/css/main.css' | relative_url }}" rel="stylesheet">
+  <link href="{{ '/assets/css/overrides.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
+  {% include theme-head.html %}
+  <link rel="stylesheet" href="/research-outlook/post.css">
+</head>
+<body>
+  <div class="inner" id="top">
+    {% include header2.html %}
+    <main class="main-content">
+      <article class="post">
+        <header class="post-header2">
+          <time class="post-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+          <h1 class="post-title">Hi</h1>
+        </header>
+        <div class="post-content">
+          {{ content }}
+        </div>
+        <a class="return" href="#top">Back to top ↑</a>
+      </article>
+    </main>
+  </div>
+  {% include footer.html %}
+  <dialog id="viewer" aria-label="Enlarged figure">
+    <button type="button" aria-label="Close figure" autofocus>×</button>
+    <img alt="">
+  </dialog>
+  <script src="/research-outlook/post.js"></script>
+</body>
+</html>
