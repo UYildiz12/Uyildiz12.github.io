@@ -403,3 +403,171 @@
   new ResizeObserver(draw).observe(canvases[0]);
   draw();
 })();
+
+// Browser implementation of Multiarrangement's weighted estimator and Lift-the-Weakest.
+// https://github.com/UYildiz12/Multiarrangement-for-videos/blob/master/multiarrangement/adaptive/lift_weakest.py
+(() => {
+  const N=8, all=Array.from({length:N},(_,i)=>i);
+  const pairs=xs=>xs.flatMap((a,k)=>xs.slice(k+1).map(b=>[Math.min(a,b),Math.max(a,b)]));
+  const ij=pairs(all), zeros=n=>new Float64Array(n);
+  function estimate(trials){
+    const n=trials.length, W=zeros(N*N),D=zeros(N*N);
+    const views=Array.from({length:N*N},()=>[]);
+    trials.forEach(({ids,pos},t)=>{
+      const obs=pairs(ids).map(([a,b])=>[a*N+b,Math.hypot(pos[a][0]-pos[b][0],pos[a][1]-pos[b][1])]);
+      const meanSquare=obs.reduce((sum,[p,d])=>sum+d*d,0)/obs.length;
+      for(const [p,d] of obs) if(d>1e-12)views[p].push({t,d,log:Math.log(d),w:d*d/meanSquare});
+    });
+    // Solve (L+I) beta = r from overlaps between trials.
+    const L=Array.from({length:n},(_,a)=>{const v=zeros(n);v[a]=1;return v});
+    const r=zeros(n);
+    for(const group of views)if(group.length>1){
+      const total=group.reduce((s,e)=>s+e.w,0);
+      const avg=group.reduce((s,e)=>s+e.log*e.w,0)/total;
+      for(const a of group){
+        r[a.t]+=a.w*(a.log-avg);
+        L[a.t][a.t]+=a.w;
+        for(const b of group)L[a.t][b.t]-=a.w*b.w/total;
+      }
+    }
+    for(let c=0;c<n;c++){
+      const d=L[c][c];
+      for(let j=c;j<n;j++)L[c][j]/=d;
+      r[c]/=d;
+      for(let i=0;i<n;i++)if(i!==c){
+        const f=L[i][c];
+        for(let j=c;j<n;j++)L[i][j]-=f*L[c][j];
+        r[i]-=f*r[c];
+      }
+    }
+    // k2012 weights, squared distances measured in arena-radius units.
+    let ss=0;
+    for(const [a,b] of ij){
+      const p=a*N+b;
+      for(const v of views[p]){
+        W[p]+=v.d*v.d;
+        D[p]+=Math.exp(-r[v.t])*v.d**3;
+      }
+      if(W[p]) D[p]/=W[p];
+      ss+=D[p]*D[p];
+    }
+    const scale=Math.sqrt(ss/ij.length)||1;
+    for(const [a,b] of ij){
+      D[b*N+a]=D[a*N+b]/=scale;
+      W[b*N+a]=W[a*N+b];
+    }
+    return {D,W};
+  }
+  function choose({D,W}){
+    const seed=ij.reduce((p,q)=>W[q[0]*N+q[1]]<W[p[0]*N+p[1]]?q:p);
+    const result=seed.slice();
+    const score=ids=>{
+      const set=pairs(ids).map(([a,b])=>a*N+b);
+      const max=Math.max(...set.map(i=>D[i]))||1;
+      return set.reduce((s,p)=>s+Math.exp(-10*W[p])*(1-Math.exp(-10*(D[p]/max)**2)),0)/ids.length**1.5;
+    };
+    let current=0;
+    while(result.length<N){
+      const options=all.filter(i=>!result.includes(i)).map(i=>({i,e:score([...result,i])}));
+      const best=options.reduce((a,b)=>b.e>a.e?b:a);
+      if(result.length>=3 && best.e<=current)break;
+      result.push(best.i);
+      current=best.e;
+    }
+    return result;
+  }
+  // End of numeric routines.
+  const arena=document.querySelector('#ma-arena');
+  if(!arena)return;
+  const lab=arena.closest('figure');
+  const grid=lab.querySelector('.ma-heat'),next=lab.querySelector('.ma-next'),undo=lab.querySelector('.ma-undo');
+  const tokens=[...arena.querySelectorAll('button')];
+  const labels='ABCDEFGH', name=ids=>ids.map(i=>labels[i]).join(' · ');
+  const initial=()=>({ids:all,pos:[[-.61,-.34],[-.29,-.54],[.25,-.61],[.6,-.34],[.63,.23],[.31,.47],[-.22,.61],[-.57,.31]]});
+  const history=[];
+  let trial=initial(),suggestion,drag=null;
+  const cells=[];
+  for(let i=-1;i<N;i++)for(let j=-1;j<N;j++){
+    const c=document.createElement('span');
+    if(i<0||j<0){
+      c.textContent=labels[Math.max(i,j)]||'';
+      c.className='axis';
+    }else cells[i*N+j]=c;
+    grid.append(c);
+  }
+  function update(){
+    tokens.forEach((token,i)=>{
+      token.hidden=!trial.ids.includes(i);
+      if(!token.hidden){
+        token.style.left=(50+50*trial.pos[i][0])+'%';
+        token.style.top=(50+50*trial.pos[i][1])+'%';
+      }
+    });
+    const {D,W}=estimate([...history,trial]);
+    suggestion=choose({D,W});
+    const [a,b]=suggestion;
+    const max=Math.max(...D);
+    cells.forEach((c,p)=>{
+      const i=Math.floor(p/N),j=p%N;
+      const d=D[p]/max;
+      c.className=i===j?'zero':p===a*N+b||p===b*N+a?'weak':'';
+      c.style.background=i===j?'transparent':'rgb('+[235-210*d,245-161*d,244-129*d].map(Math.round).join(',')+')';
+      c.title=labels[i]+'–'+labels[j]+'  '+D[p].toFixed(3);
+    });
+    grid.setAttribute('aria-label','Estimated dissimilarities. Least evidence for '+labels[a]+' and '+labels[b]+'.');
+    lab.querySelector('.ma-seed').textContent=labels[a]+' + '+labels[b];
+    lab.querySelector('.ma-next-group').textContent=name(suggestion);
+    lab.querySelector('.ma-sample').textContent=String(history.length+1);
+    lab.querySelector('.ma-w').textContent=W[a*N+b].toFixed(3);
+    lab.querySelector('.ma-d').textContent=D[a*N+b].toFixed(3);
+    next.disabled=history.length>=19;
+    undo.disabled=history.length===0;
+  }
+  function place(i,x,y){
+    const radius=Math.hypot(x,y);
+    if(radius>.79){x*=.79/radius;y*=.79/radius}
+    if(trial.ids.some(j=>j!==i && Math.hypot(trial.pos[j][0]-x,trial.pos[j][1]-y)<.354))return;
+    trial.pos[i]=[x,y];
+    update();
+  }
+  tokens.forEach((token,i)=>{
+    token.addEventListener('pointerdown',e=>{
+      if(e.button!==0||drag)return;
+      e.preventDefault();
+      const box=arena.getBoundingClientRect();
+      drag={i,id:e.pointerId,x:e.clientX,y:e.clientY,start:trial.pos[i],scale:2/box.width};
+      token.setPointerCapture(e.pointerId);
+      token.classList.add('moving');
+    });
+    token.addEventListener('pointermove',e=>{
+      if(!drag||drag.id!==e.pointerId||drag.i!==i)return;
+      place(i,drag.start[0]+(e.clientX-drag.x)*drag.scale,drag.start[1]+(e.clientY-drag.y)*drag.scale);
+    });
+    token.addEventListener('lostpointercapture',()=>{drag=null;token.classList.remove('moving')});
+    token.addEventListener('keydown',e=>{
+      const ds={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+      if(!ds)return;
+      e.preventDefault();
+      const d=e.shiftKey?.1:.03;
+      place(i,trial.pos[i][0]+ds[0]*d,trial.pos[i][1]+ds[1]*d);
+    });
+  });
+  next.addEventListener('click',()=>{
+    if(drag||history.length>=19)return;
+    history.push(trial);
+    const pos=Array(N);
+    suggestion.forEach((i,k)=>{
+      const a=2*Math.PI*k/suggestion.length-Math.PI/2;
+      pos[i]=[.69*Math.cos(a),.69*Math.sin(a)];
+    });
+    trial={ids:suggestion.slice(),pos};
+    update();
+  });
+  undo.addEventListener('click',()=>{if(history.length&&!drag){trial=history.pop();update()}});
+  lab.querySelector('.ma-reset').addEventListener('click',()=>{
+    history.length=0;
+    trial=initial();
+    update();
+  });
+  update();
+})();
