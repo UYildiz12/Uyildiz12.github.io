@@ -211,11 +211,46 @@ tags: [Robotics, Neuroscience, Machine Learning]
 
 <h3 id="multiarrangement" tabindex="-1">Multiarrangement</h3>
 
-<p>Collecting similarity judgments one pair at a time is slow and, honestly, boring. So instead you drag stimuli around a circle until similar things sit close together, and the distances become a dissimilarity matrix you can compare with brains and models. Our open-source package and web app (<a href="https://multiarrangement.com">multiarrangement.com</a>) do this for videos, images and audio, and they work out which subsets each person sees. You can read the <a class="paper" href="https://www.biorxiv.org/content/10.1101/2025.10.17.683124v2" target="_blank" rel="noopener">bioRxiv preprint (v2)</a> while the paper is under review.</p>
+<p>Rating 52 videos one pair at a time takes 1,326 judgments. In <a href="https://multiarrangement.com/">Multiarrangement</a>, you drag similar clips close together. Place eight clips and we get <math aria-label="eight choose two equals twenty-eight"><mrow><mo>(</mo><mfrac linethickness="0"><mn>8</mn><mn>2</mn></mfrac><mo>)</mo><mo>=</mo><mn>28</mn></mrow></math> distances at once. We combine the distances across trials into a dissimilarity matrix you can compare with brain recordings or model representations.</p>
 
 <figure id="figure-14" class="image-card width-wide" style="--width:640px">
   <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge figure 14" aria-describedby="caption-14"><img src="/research-outlook/images/research-outlook/post-14.gif" alt="Multiarrangement demo, dragging action videos around a circular arena" width="640" height="460" loading="lazy" decoding="async"></button>
-  <figcaption id="caption-14" class="caption-text">The real thing, sorting action videos by dragging them around the arena</figcaption>
+  <figcaption id="caption-14" class="caption-text">Arranging action videos by similarity.</figcaption>
+</figure>
+
+<h4 class="research-subhead" id="multi-scheduling">Which eight clips should go together?</h4>
+<p>Our scheduling algorithm uses simulated annealing to find shorter ways to show every pair. We improved the published record for <strong>35 combinations of set size and trial size</strong>. For three of them, we proved that no shorter schedule exists.</p>
+<p>For 52 clips, the record had stood at 54 trials since 2008. We got it down to <strong>52</strong>. Here’s why that’s the limit. Each clip must appear alongside 51 others, at most seven per trial. That takes at least <span class="ma-nowrap">⌈51/7⌉ = 8</span> appearances per clip.</p>
+<div class="ma-bound" role="math" aria-label="At least 52 clips times 8 appearances per clip divided by 8 clips per trial equals 52 trials">
+<span><span>52 clips × 8 appearances per clip</span><span>8 clips per trial</span></span><span>= 52 trials</span>
+</div>
+<figure id="pair-design" class="image-card" style="--width:716px" aria-label="Pair coverage for 52 clips arranged eight at a time">
+<div class="ma-graphic">
+<div class="ma-plot">
+<canvas width="832" height="832" role="img" aria-label="How often each pair appears together. Each axis lists the same 52 clips."></canvas>
+<div class="ma-key" aria-hidden="true"><span>Unseen</span><span>Once</span><span>Twice</span><span>3–6 times</span></div>
+</div>
+<div class="ma-controls">
+<div class="ma-tabs" role="group" aria-label="Choose a schedule">
+<button type="button" aria-pressed="true">Compact</button>
+<button type="button" aria-pressed="false">Balanced</button>
+</div>
+<div class="ma-state"><span class="ma-count">1,326 / 1,326</span> pairs covered</div>
+<div class="ma-row"><label for="ma-trial">Trial <output for="ma-trial">52 of 52</output></label><button type="button" class="ma-play">Replay</button></div>
+<input type="range" id="ma-trial" min="0" max="52" value="52" step="1">
+<div class="ma-observation" aria-live="polite">Two pairs appear six times each. What happens if we allow two more trials?</div>
+</div>
+</div>
+<figcaption class="caption-text">Both axes list the 52 clips. Each cell counts how often a pair appears together.</figcaption>
+<details class="methods ma-notes"><summary>Algorithms, equations and sources</summary>
+<p>For trial <i>t</i>, let <i>S</i><sub>t</sub> be its set of clips. We count how often clips <i>i</i> and <i>j</i> appear together. A complete schedule satisfies</p>
+<div class="ma-eq"><math display="block" aria-label="Every pair must occur together in at least one trial"><msub><mi>λ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mo>∑</mo><mi>t</mi></msub><mn>𝟙</mn><mo>{</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>∈</mo><msub><mi>S</mi><mi>t</mi></msub><mo>}</mo><mo>≥</mo><mn>1</mn><mspace width="0.8em"></mspace><mo>(</mo><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>)</mo></math></div>
+<p>We used simulated annealing to search for shorter schedules, swapping clips to reduce the number of missing pairs. We checked every candidate we kept with two independent counts. <strong>Compact</strong> minimizes the trial count first. <strong>Balanced</strong> first minimizes the largest pair count within the trial budget, then the next largest, and so on. Both choose among verified schedules.</p>
+<p>For adaptive sessions, we use <strong>Lift-the-Weakest</strong>. The next trial starts with the pair that has the least evidence. We add clips while the expected gain per second increases.</p>
+<p>Our open-source <a href="https://github.com/UYildiz12/Multiarrangement-for-videos">Python package</a> and web app also support images and audio. In one estimator we divide each distance by the largest distance in its trial, giving <i>δ</i><sub>ijt</sub>. We then average over trials containing both items, weighting larger separations more because a small placement error affects them less in relative terms.</p>
+<div class="ma-eq"><math display="block" aria-label="D hat i j equals the sum of cubed normalized distances divided by the sum of squared normalized distances"><msub><mover accent="true"><mi>D</mi><mo>^</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mo>∑</mo><mi>t</mi></msub><msubsup><mi>δ</mi><mrow><mi>i</mi><mi>j</mi><mi>t</mi></mrow><mn>3</mn></msubsup></mrow><mrow><msub><mo>∑</mo><mi>t</mi></msub><msubsup><mi>δ</mi><mrow><mi>i</mi><mi>j</mi><mi>t</mi></mrow><mn>2</mn></msubsup></mrow></mfrac></math></div>
+<p>The <a class="paper" href="https://www.biorxiv.org/content/10.1101/2025.10.17.683124v2" target="_blank" rel="noopener">bioRxiv preprint (v2)</a> describes the earlier toolkit. The scheduling results come from the revision under review, using records available in October 2026. See the <a href="https://github.com/UYildiz12/Multiarrangement-for-videos/blob/master/CERTIFIED_SCHEDULING.md">selection rules</a> and the two schedules used here (<a href="https://github.com/UYildiz12/Multiarrangement-for-videos/blob/master/multiarrangement/frontier_cache/v52_k8_b52_3bd5d5126c6b.txt">52 trials</a>, <a href="https://github.com/UYildiz12/Multiarrangement-for-videos/blob/master/multiarrangement/frontier_cache/v52_k8_b54_a6597a58223e.txt">54 trials</a>).</p>
+</details>
 </figure>
 
 <h3 id="sescape" tabindex="-1">Sescape</h3>

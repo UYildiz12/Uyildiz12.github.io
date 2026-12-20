@@ -309,3 +309,75 @@
  swap.addEventListener('change', () => render(panel.querySelector('[aria-pressed="true"]').dataset.cause));
  render('kiosk');
 })();
+
+// Pair counts for the two verified (52, 8) schedules.
+(() => {
+  const el=document.getElementById('pair-design');
+  if (!el) return;
+  const schedules=[[[0,1,21,31,35,40,49,51],[0,2,3,6,15,16,30,33],[0,4,5,10,17,22,23,50],[0,7,11,14,18,27,29,45],[0,8,11,34,37,39,42,50],[0,9,12,20,25,32,42,44],[0,13,19,24,37,38,41,43],[0,26,28,34,36,46,47,48],[1,2,4,13,18,25,36,39],[1,3,10,24,28,40,42,45],[1,5,8,14,16,20,41,47],[1,6,7,22,34,40,43,44],[1,9,27,33,38,40,48,50],[1,11,15,17,19,26,32,40],[1,12,23,29,30,37,40,46],[2,5,8,14,20,40,41,47],[2,7,16,17,31,38,42,46],[2,9,16,19,23,34,45,51],[2,10,11,12,16,21,43,48],[2,16,22,27,28,32,35,37],[2,16,24,26,29,44,49,50],[3,4,12,14,26,34,35,38],[3,5,11,13,27,44,46,51],[3,7,21,23,32,36,41,50],[3,8,19,22,25,29,31,48],[3,9,17,18,37,43,47,49],[3,20,23,26,27,31,39,43],[4,6,9,11,28,29,31,41],[4,7,15,20,24,37,48,51],[4,8,32,33,43,45,46,49],[4,13,16,18,25,36,39,40],[4,19,21,27,30,42,44,47],[5,6,21,25,26,37,38,45],[5,7,12,19,28,33,39,49],[5,9,15,29,35,36,42,43],[5,18,24,30,31,32,34,48],[6,8,12,17,24,27,36,51],[6,10,18,19,20,35,46,50],[6,10,29,32,38,39,47,51],[6,13,14,23,32,42,48,49],[7,8,9,10,13,26,30,35],[7,11,23,24,25,33,35,47],[8,15,18,21,23,28,38,44],[9,14,15,21,22,24,39,46],[10,14,19,31,33,36,37,44],[10,15,25,27,34,41,46,49],[11,20,22,30,36,38,45,49],[12,13,15,22,31,45,47,50],[12,18,22,26,33,41,42,51],[13,17,20,21,28,29,33,34],[14,17,25,28,30,43,50,51],[17,30,35,39,41,44,45,48]],[[0,1,3,6,15,16,30,33],[0,1,13,19,24,38,41,43],[0,2,7,14,18,27,29,45],[0,2,9,12,20,25,32,44],[0,4,5,10,17,22,23,50],[0,8,11,34,37,39,42,50],[0,21,31,35,40,43,49,51],[0,26,28,34,36,46,47,48],[1,2,5,33,36,39,48,51],[1,2,8,10,20,21,23,42],[1,3,9,17,18,37,47,49],[1,4,11,14,25,26,29,46],[1,6,7,22,34,40,43,44],[1,12,13,15,31,45,47,50],[1,16,22,27,28,32,35,37],[2,3,4,12,14,34,35,38],[2,4,6,9,11,28,31,41],[2,6,13,22,30,37,43,47],[2,7,16,17,31,38,42,46],[2,11,15,17,19,26,32,40],[2,16,24,26,29,44,49,50],[3,5,11,13,27,44,46,51],[3,7,21,23,32,36,41,50],[3,8,19,22,25,29,31,48],[3,10,24,25,28,40,42,45],[3,20,23,26,27,31,39,43],[4,7,15,20,24,37,48,51],[4,8,32,33,43,45,46,49],[4,13,16,18,25,36,39,40],[4,19,21,27,30,42,44,47],[5,6,7,12,19,28,39,49],[5,6,21,25,26,37,38,45],[5,8,14,16,20,40,41,47],[5,9,15,29,35,36,42,43],[5,18,24,30,31,32,34,38],[6,8,12,17,24,27,36,51],[6,10,18,19,20,35,46,50],[6,10,29,32,38,39,47,51],[6,13,14,23,32,42,48,49],[7,8,9,10,13,26,30,35],[7,11,23,24,25,33,35,47],[8,9,27,33,38,40,48,50],[8,14,15,18,23,28,38,44],[9,14,15,21,22,24,39,46],[9,16,19,23,34,45,47,51],[10,11,12,16,18,21,43,48],[10,14,19,31,33,36,37,44],[10,15,25,27,34,37,41,49],[11,20,22,30,36,38,45,49],[12,18,22,26,33,41,42,51],[12,23,29,30,37,40,41,46],[13,17,20,21,28,29,33,34],[14,17,25,28,30,43,50,51],[17,30,35,39,41,44,45,48]]];
+  const canvas=el.querySelector('canvas');
+  const paint=canvas.getContext('2d');
+  const slider=el.querySelector('input'), play=el.querySelector('.ma-play');
+  const tabs=[...el.querySelectorAll('.ma-tabs button')];
+  let mode=0, timer=0;
+  const summaries=['Two pairs appear six times each. What happens if we allow two more trials?','Two extra trials spread the repeats across 186 pairs. No pair appears more than twice.'];
+  const output=el.querySelector('output'), count=el.querySelector('.ma-count');
+  function draw(){
+    const schedule=schedules[mode], t=+slider.value;
+    const hits=new Uint8Array(52*52);
+    let seen=0;
+    for(let k=0;k<t;k++){
+      const row=schedule[k];
+      for(let i=0;i<row.length;i++){
+        for(let j=i+1;j<row.length;j++){
+          if(!hits[52*row[i]+row[j]]++) seen++;
+          hits[52*row[j]+row[i]]++;
+        }
+      }
+    }
+    const colors=['#e2e6e9','#8acbc4','#176684','#c34b19'];
+    paint.clearRect(0,0,832,832);
+    hits.forEach((n,i)=>{
+      const y=Math.floor(i/52), x=i%52;
+      if(x===y)return;
+      paint.fillStyle=colors[Math.min(n,3)];
+      paint.fillRect(x*16+1,y*16+1,14,14);
+    });
+    count.textContent=seen.toLocaleString('en-US')+' / 1,326';
+    output.textContent=t+' of '+schedule.length;
+    slider.setAttribute('aria-valuetext',t+' of '+schedule.length+' trials, '+seen+' of 1,326 pairs covered');
+    const max=Math.max(...hits);
+    canvas.setAttribute('aria-label',seen+' of 1,326 distinct pairs covered. Largest pair count is '+max+'.');
+    play.textContent=timer?'Pause':t===schedule.length?'Replay':'Play';
+    const desc=el.querySelector('.ma-observation');
+    const message=t===schedule.length?summaries[mode]:t===0?'Each trial adds 28 distances.':timer?'Each trial adds 28 distances. A pair counts toward coverage only the first time it appears.':
+      (t*28-seen).toLocaleString('en-US')+' of '+(t*28).toLocaleString('en-US')+' distances come from pairs seen in earlier trials.';
+    if(desc.textContent!==message)desc.textContent=message;
+  }
+  function pause(){
+    clearInterval(timer);
+    timer=0;
+  }
+  slider.addEventListener('input',()=>{pause();draw()});
+  tabs.forEach((btn,i)=>btn.addEventListener('click',()=>{
+    pause();
+    mode=i;
+    tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    slider.value=slider.max=String(schedules[i].length);
+    draw();
+  }));
+  play.addEventListener('click',()=>{
+    if(timer){pause();draw();return}
+    if(slider.value===slider.max)slider.value=0;
+    timer=setInterval(()=>{
+      slider.stepUp();
+      if(slider.value===slider.max)pause();
+      draw();
+    },140);
+    draw();
+  });
+  new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting && timer){pause();draw()}
+  }).observe(el);
+  draw();
+})();
