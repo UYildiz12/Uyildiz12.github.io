@@ -228,7 +228,11 @@
     alternatives.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===trail)));
     voices.forEach((v,j)=>{replies[j].hidden=v.hidden=i!==j});
     label.textContent=replies[i].dataset.description;
-    credit.textContent=i<2 ? trainingCaption : 'Pepper-VLA v7.4 · Saved model output in simulation.';
+    credit.textContent=i<2 ? trainingCaption : [
+      'Pepper-VLA v7.4 · Retimed in simulation.',
+      'Pepper-VLA v7.4 · We added subtle co-speech gestures to the still pose.',
+      'Pepper-VLA v7.4 · Mirrored for the listener and retimed in simulation.'
+    ][i-2];
     const v=voices[i];
     v.currentTime=0;
     sync();
