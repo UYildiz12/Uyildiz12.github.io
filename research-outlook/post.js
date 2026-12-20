@@ -206,7 +206,7 @@
     cancelAnimationFrame(frame);
     const v=voices[shown], t=v.currentTime;
     const word=(!v.ended && t<Number(replies[shown].dataset.end)) ?
-      tokens[shown].findLast(w=>Number(w.dataset.at)<=t) : undefined;
+      tokens[shown].findLast((w,k,list)=>Number(w.dataset.at)<=t && (t<Number(w.dataset.until) || (list[k+1] && Number(list[k+1].dataset.at)-Number(w.dataset.until)<=.121))) : undefined;
     if(highlighted!==word){
       highlighted?.classList.remove('spoken');
       word?.classList.add('spoken');
