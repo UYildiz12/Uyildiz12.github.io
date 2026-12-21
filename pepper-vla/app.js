@@ -15,7 +15,7 @@ const button=(label,handler)=>{
   for(const other of [video,comparison,clip])if(other!==v)other.pause();
 }));
 let before=0, scene, duration, words, active=-1, timer, preview, view, displayed=0, serial=0;
-const fallback=()=>{view=null;stage.classList.add('fallback');$('#render').tabIndex=-1};
+const fallback=()=>{view=null;$('#paths').hidden=true;stage.classList.add('fallback');$('#render').tabIndex=-1};
 try {view=makeViewer(stage,geoms)} catch (e) {fallback()}
 $('#render').addEventListener('webglcontextlost',fallback);
 const nice=t=>'0:'+String(Math.floor(t)).padStart(2,'0');

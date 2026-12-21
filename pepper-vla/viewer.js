@@ -60,9 +60,9 @@ function makeViewer(root, meshData) {
   const other=new T.Quaternion(),pos=new T.Vector3(),pt=new T.Vector3(),ctx=overlay.getContext('2d');
   const hands=['l_wrist','r_wrist'].map(n=>meshes.findIndex(m=>m.name===n));
   const stride=meshes.length*7;
-  let clip, frames, current=0, yaw=0, tilt=0, drag, width=0, height=0, showPath=true, frameId;
+  let clip, frames, current=0, yaw=0, tilt=0, drag, width=0, height=0, showPath=false, frameId;
   const reset=root.querySelector('#reset');
-  const path=root.querySelector('#paths');
+  const path=document.querySelector('#paths');
   function resize() {
     width=root.clientWidth;height=root.clientHeight;
     if(!width || !height)return;

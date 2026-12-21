@@ -9,7 +9,7 @@ sitemap: false
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f2f7fe">
+<meta name="theme-color" content="#f1f2f4">
 <meta name="robots" content="noindex,nofollow">
 <title>Pepper-VLA · Speech and motion</title>
 <meta name="description" content="Explore how Pepper-VLA uses conversational context to time robot gestures to speech. Interactive simulations, motion comparisons and training details.">
@@ -33,45 +33,27 @@ sitemap: false
 <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
 <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
 <symbol id="curve" viewBox="0 0 24 24"><circle cx="4" cy="17" r="2"/><circle cx="20" cy="7" r="2"/><path d="M6 17c8 0 4-10 12-10"/></symbol>
-<symbol id="coffee" viewBox="0 0 24 24"><path d="M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h1.5a3 3 0 0 1 0 6H17M7 3v2m4-2v2"/></symbol>
-<symbol id="trail" viewBox="0 0 24 24"><path d="M12 21v-6C12 7 4 13 4 4M12 16c0-9 8-3 8-12M1 7l3-3 3 3m10 0 3-3 3 3"/></symbol>
-<symbol id="spark" viewBox="0 0 24 24"><path d="m10 4 2.2 6.8L19 13l-6.8 2.2L10 22l-2.2-6.8L1 13l6.8-2.2zM18 2v6m-3-3h6"/></symbol>
-<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20 3.8 12A5.3 5.3 0 1 1 12 5.5 5.3 5.3 0 1 1 20.2 12Z"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 <symbol id="zoom" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-<symbol id="orbit" viewBox="0 0 24 24"><path d="M8 7c-4 .6-6 2.8-6 5 0 3 4.5 5 10 5s10-2 10-5c0-2.2-2-4.4-6-5M5 4l3 3-3 3"/></symbol>
 </svg>
-<a class="skip" href="#demo">Skip to demo</a>
 <main>
-<div class="intro" id="top">
-<header class="wrap">
-<a class="logo" href="#top" aria-label="Pepper-VLA home"><img src="mark.svg" width="44" height="44" alt=""></a>
-<nav aria-label="Sections"><a href="#demo">Demo</a><a href="#comparison">Comparison</a><a href="#motions">Motions</a><a href="#architecture">Architecture</a></nav>
-<a class="pdf" target="_blank" rel="noopener" href="../research-outlook/Pepper-VLA-Architecture.pdf">Technical figure <svg><use href="#external"/></svg></a>
-</header>
-<div class="wrap hero" id="demo">
-<div class="title">
+<div class="intro">
+<section class="wrap hero" id="demo">
 <h1>Pepper-VLA</h1>
-<p>Give Pepper a conversation and a line to say. Pepper-VLA plans the gestures and times them to the words.</p>
-</div>
 <div id="stage">
-<div class="grid"></div>
 <video id="speech" playsinline preload="metadata" aria-label="Simulated Pepper, with speech transcribed alongside"></video>
-<canvas id="render" tabindex="0" aria-label="3D simulation. Drag or use left and right arrow keys to rotate. Home resets the camera."></canvas>
+<canvas id="render" title="Drag to rotate Pepper" tabindex="0" aria-label="3D simulation. Drag or use left and right arrow keys to rotate. Home resets the camera."></canvas>
 <canvas id="trace" aria-hidden="true"></canvas>
 <div class="tools">
-<button id="paths" aria-pressed="true" title="Toggle wrist paths"><svg><use href="#curve"/></svg>Wrist paths</button>
 <button id="reset" disabled aria-label="Reset camera" title="Reset camera"><svg><use href="#resetIcon"/></svg></button>
 </div>
-<div class="rotate-note"><svg><use href="#orbit"/></svg> Drag to rotate</div>
-<span class="sim-note mono">Simulation · 25 Hz</span>
 </div>
 <div class="scenes" role="group" aria-label="Conversation">
-<button data-scene="directions" aria-pressed="true"><svg><use href="#coffee"/></svg>Directions</button>
-<button data-scene="fork-left" aria-pressed="false"><svg><use href="#trail"/></svg>Trail fork</button>
-<button data-scene="celebrate" aria-pressed="false"><svg><use href="#spark"/></svg>Good news</button>
-<button data-scene="empathy" aria-pressed="false"><svg><use href="#heart"/></svg>Setback</button>
+<button data-scene="directions" aria-pressed="true">Directions</button>
+<button data-scene="fork-left" aria-pressed="false">Trail fork</button>
+<button data-scene="celebrate" aria-pressed="false">Good news</button>
+<button data-scene="empathy" aria-pressed="false">Setback</button>
 </div>
 <div class="conversation">
 <div id="fork" hidden>Car park on Pepper’s <button data-side="left" aria-pressed="true">left</button><button data-side="right" aria-pressed="false">right</button></div>
@@ -88,62 +70,56 @@ sitemap: false
 </div>
 <div id="play-error" role="status"></div>
 </div>
-</div>
+</section>
 </div>
 <div class="wrap plots">
 <details id="telemetry">
-<summary><svg><use href="#curve"/></svg> Explore the joint angles <svg class="chev"><use href="#down"/></svg></summary>
+<summary>Motion details <svg class="chev"><use href="#down"/></svg></summary>
 <div class="readout">
-<div class="readout-labels"><span>Head yaw <b>0°</b></span><span>Left shoulder pitch <b>0°</b></span><span>Right shoulder pitch <b>0°</b></span></div>
+<div class="readout-labels"><button id="paths" aria-pressed="false"><svg><use href="#curve"/></svg>Wrist paths</button><span>Head yaw <b>0°</b></span><span>Left shoulder pitch <b>0°</b></span><span>Right shoulder pitch <b>0°</b></span></div>
 <div class="plot"><canvas id="chart" aria-label="Head yaw and shoulder pitch over time. Shaded regions mark speech cues."></canvas><input type="range" id="chart-time" min="0" step=".01" aria-label="Seek by joint angle"></div>
 <div id="cue-list"></div>
 </div>
-</details>
-<details class="notes"><summary>About these demos <svg class="chev"><use href="#down"/></svg></summary>
-<p>We’re working on faster, more natural zero-shot gesture generation. Our planner uses the conversation to choose movements for a supplied reply. We use ElevenLabs v4 for Pepper’s voice and schedule the motion from the recorded word timings. These are saved simulations. Select a word to jump to its pose.</p>
-<p>In the trail pair, change which branch leads to the car park. The same recording plays as Pepper points the other way. We retimed these two v8 training examples and added conversational movement between cues. The other demos use v7.4 plans, with light hand movements in Setback and a mirrored turn for the listener’s right in Directions.</p>
+<div class="notes">
+<p>We’re working on faster, more natural zero-shot gestures. Pepper-VLA uses the conversation to plan movements for a written reply. We sync them to ElevenLabs v4 speech and replay the simulation at 25 Hz.</p>
+<p>In Trail fork, switching the car park’s location reverses Pepper’s gesture while the audio stays the same. We retimed two v8 training examples for this pair. The other scenes use v7.4 plans, with a mirrored turn in Directions and subtle hand movements in Setback.</p>
+</div>
 </details>
 </div>
 <section class="wrap section" id="comparison">
-<div class="eyebrow mono">01 / Same prompt, same robot</div>
-<h2>Sonnet vs. Pepper-VLA</h2>
+<h2>Sonnet vs. Pepper‑VLA</h2>
 <div class="comparison-columns">
 <div class="match">
 <video playsinline muted preload="none" controls id="versus" aria-label="Sonnet 5.5 on the left, Pepper-VLA v7.4 on the right"></video>
 </div>
 <div class="comparison-copy">
 <div class="switch" role="group" aria-label="Choose comparison"><button data-pair="0" aria-pressed="true">Peekaboo</button><button data-pair="1" aria-pressed="false">Scarecrow</button></div>
-<blockquote id="prompt"></blockquote>
 <div class="measure">
-<h3 class="mono">Generation time</h3>
+<h3>Generation time</h3>
 <div>Sonnet 5.5 <small>incl. startup</small><b id="stime"></b></div><i id="sbar"></i>
 <div>Pepper-VLA <small>v7.4</small><b id="ptime"></b></div><i id="pbar"></i>
 </div>
-<details class="notes"><summary>Selection and timing <svg class="chev"><use href="#down"/></svg></summary>
-<p>We chose these two examples because we found Pepper-VLA’s gestures easier to recognize. Both models got identical prompts. We played their plans on the same simulated robot.</p>
-<p>Across the two prompts we logged 3.5 seconds on average for Pepper-VLA v7.4. We estimated 9.5 seconds for Sonnet 5.5 from the gap between saved responses, including startup for each high-effort request.</p>
+<details class="notes"><summary>Prompt and timing <svg class="chev"><use href="#down"/></svg></summary>
+<blockquote id="prompt"></blockquote>
+<p>We gave both models the same prompt and replayed their plans on the same robot. We picked these two examples because we found Pepper-VLA’s gestures easier to recognize.</p>
+<p>Pepper-VLA averaged 3.5 seconds. We estimated 9.5 seconds for Sonnet from the gaps between saved responses, including startup.</p>
 </details>
 </div>
 </div>
 </section>
-<div class="dark">
 <section class="wrap section" id="motions">
-<div class="eyebrow mono">02 / Motion library</div>
-<div class="section-title"><h2>Twenty gestures</h2>
+<div class="section-title"><h2>Gestures</h2>
 <div class="switch" id="filters" role="group" aria-label="Filter motions"><button data-filter="all" aria-pressed="true">All</button><button data-filter="prompt" aria-pressed="false">Prompted</button><button data-filter="training" aria-pressed="false">Training</button></div></div>
 <div id="library"></div>
 <button id="more">Show all 20 <svg><use href="#down"/></svg></button>
 </section>
-</div>
 <section class="wrap section" id="architecture">
-<div class="eyebrow mono">03 / Architecture</div>
-<div class="section-title"><h2>From words to motion</h2><a class="pdf" target="_blank" rel="noopener" href="../research-outlook/Pepper-VLA-Architecture.pdf">Technical figure <svg><use href="#external"/></svg></a></div>
-<p class="premise">Pepper-VLA anchors a gesture to a phrase like “to your right.” The speech synthesizer tells us when each word starts. Our compiler turns the plan into 15 joint angles and two hand signals, updated 25 times a second.</p>
+<div class="section-title"><h2>Architecture</h2><a class="pdf" target="_blank" rel="noopener" href="../research-outlook/Pepper-VLA-Architecture.pdf">PDF <svg><use href="#external"/></svg></a></div>
 <figure>
 <button id="expand" aria-label="Enlarge architecture figure">
 <picture><source media="(max-width:690px)" srcset="../research-outlook/media/pepper-narrow.png"><img loading="lazy" src="../research-outlook/media/pepper-plate.png" alt="Training counts, low-rank adapters and speech-conditioned motion compilation. In the trail example, head yaw reverses with context. The directions example shows shoulder pitch over the spoken cues."></picture>
 <span><svg><use href="#zoom"/></svg></span></button>
-<figcaption>Training recipe for v8, with the v7.4 inference pipeline and simulated motion traces.</figcaption>
+<figcaption>v8 training and v7.4 inference. The compiler outputs 15 joint angles and two hand signals at 25 Hz.</figcaption>
 </figure>
 <details class="notes math"><summary>Training objectives <svg class="chev"><use href="#down"/></svg></summary>
 <div class="methods">
@@ -158,7 +134,6 @@ sitemap: false
 </div></details>
 </section>
 </main>
-<footer class="wrap"><a href="#top"><img src="mark.svg" alt="" width="32" height="32"> Pepper-VLA</a><a href="#top">Back to top ↑</a></footer>
 <dialog id="modal" aria-labelledby="modal-title">
 <div class="modal-head"><h3 id="modal-title"></h3><button id="close-modal" aria-label="Close"><svg><use href="#close"/></svg></button></div>
 <div id="figure-view" hidden><img src="../research-outlook/media/pepper-plate.png" alt="Full architecture and training figure"></div>
