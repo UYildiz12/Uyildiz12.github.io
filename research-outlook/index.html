@@ -36,25 +36,25 @@ sitemap: false
 
 <h3 id="pepper-embodiment" tabindex="-1">Pepper Embodiment</h3>
 
-<p>The first question is simple to ask and surprisingly hard to answer. How much body does a robot actually need before you trust it? You play a guessing game with an LLM-driven Pepper at one of five levels, going from audio only, which is basically a smart speaker, all the way up to the full robot. In the first 15 people, looking and pointing read as competence, while a body with no perception cues actually lowered trust, I guess because it promised more than it delivered. Next up is about 100 people, which should be done by summer. <a class="draft-link" href="/research-outlook/Pepper-Embodiment.pdf" target="_blank" rel="noopener">Read the working paper (PDF) ↗</a></p>
+<p>In our guessing game, trust rose most when Pepper looked at the scene and pointed things out. When we gave Pepper a body and left it at that, trust actually went down on average. These are early results from 15 people, three per condition. The bit I find interesting is that Pepper’s language model got the same information in all five conditions. We changed what people could see Pepper do. We’re aiming for about 100 participants by summer. <a class="draft-link" href="/research-outlook/Pepper-Embodiment.pdf" target="_blank" rel="noopener">Read the working paper (PDF) ↗</a></p>
 
 <figure id="figure-1" class="image-card width-wide" style="--width:880px">
   <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge figure 1" aria-describedby="caption-1"><img src="/research-outlook/images/research-outlook/post-01.png" alt="The five embodiment levels of Pepper, from audio only to full embodiment" width="2752" height="1202" loading="lazy" decoding="async"></button>
-  <figcaption id="caption-1" class="caption-text">The five levels, from a smart speaker all the way to the full robot</figcaption>
+  <figcaption id="caption-1" class="caption-text">The five versions of the guessing game, from a voice on a speaker to Pepper looking, pointing and gesturing.</figcaption>
 </figure>
 
 <h3 id="pepper-transparency" tabindex="-1">Pepper Transparency</h3>
 
-<p>This one asks what happens when a robot shows you how it thinks. Pepper runs on an LLM pipeline that reasons, checks its own reasoning against what it’s about to say, and then sums up the steps on its chest tablet. We switched that on and off across four tasks, a guessing game, the ultimatum game, moral dilemmas and co-storytelling. We presented <a class="paper" href="/research-outlook/Show-Your-Work-HRI-2026.pdf" target="_blank" rel="noopener">Show Your Work (PDF)</a> at <a href="https://dl.acm.org/doi/10.1145/3776734.3794439" target="_blank" rel="noopener">HRI ’26</a>. The expanded journal paper is under review. <a class="draft-link full-preprint" href="/research-outlook/Show-Your-Work-Preprint.pdf" target="_blank" rel="noopener">Full preprint (PDF) ↗</a></p>
+<p>Trust grew significantly more when people could see how Pepper arrived at an answer. We tried this with 50 people across a guessing game, the ultimatum game, moral dilemmas and storytelling. Half of them saw a short summary of Pepper’s reasoning on its chest tablet just before it spoke. In interviews, some told us they used that little head start to predict Pepper’s next move. We presented <a class="paper" href="/research-outlook/Show-Your-Work-HRI-2026.pdf" target="_blank" rel="noopener">Show Your Work (PDF)</a> at <a href="https://dl.acm.org/doi/10.1145/3776734.3794439" target="_blank" rel="noopener">HRI ’26</a>. The expanded journal paper is under review. <a class="draft-link full-preprint" href="/research-outlook/Show-Your-Work-Preprint.pdf" target="_blank" rel="noopener">Full preprint (PDF) ↗</a></p>
 
 <figure id="figure-2" class="image-card width-wide" style="--width:679px">
   <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge figure 2" aria-describedby="caption-2"><img src="/research-outlook/images/research-outlook/post-02.jpeg" alt="Pepper in the lab with the guessing game table, and the four study tasks" width="679" height="533" loading="lazy" decoding="async"></button>
-  <figcaption id="caption-2" class="caption-text">Our lab setup, and the four tasks Pepper plays with you</figcaption>
+  <figcaption id="caption-2" class="caption-text">Our lab setup and the four tasks people tried with Pepper.</figcaption>
 </figure>
 
 <h3 id="pepper-math" tabindex="-1">Pepper-math</h3>
 
-<p>Say you get to 3x = 15 and write down 12. Should Pepper point out the mistake, walk you through the next step, or give you a moment to catch your breath? We’re piloting a few ways to tell when a learner might be anxious, from facial expressions to how hard the problem is, how long it’s taking and how the last few attempts went. The part I’m most curious about is whether the same hint, phrased differently, can change how you tackle the next problem.</p>
+<p>Say you get to 3x = 15 and write down 12. Should Pepper point out the mistake, walk you through the next step, or give you a moment to catch your breath? We’re piloting a few ways to tell when a learner might be anxious, from facial expressions to how hard the problem is, how long it’s taking and how the last few attempts went. What we’d like to know is whether the way Pepper phrases a hint changes how you tackle the next problem.</p>
 
 <figure id="figure-4" class="image-card lesson" style="--width:880px">
 <div class="tutorial">
@@ -74,9 +74,9 @@ sitemap: false
 
 <h3 id="pepper-vla" tabindex="-1">Pepper-VLA</h3>
 
-<p>We’re developing Pepper-VLA for faster, more natural zero-shot generation of gestures and expressions that fit the context of a conversation.</p>
+<p>Give Pepper-VLA a conversation and a line to say, and it works out how Pepper should move as it speaks. We’re developing it to make zero-shot gesture generation faster and more natural.</p>
 
-<p>We gave Sonnet and Pepper-VLA the same prompts and played their motion plans on a simulated Pepper. We picked two examples where we found Pepper-VLA’s gestures easier to recognize. Pepper-VLA averaged 3.5 seconds of generation time. We estimated 9.5 seconds per Sonnet request, including startup.</p>
+<p>We picked peekaboo and the scarecrow because we found Pepper-VLA’s gestures easier to recognize than Sonnet’s. Both models got the same prompts, and we played their plans on the same simulated Pepper. Pepper-VLA averaged 3.5 seconds of generation time. We estimated 9.5 seconds per Sonnet request, including startup.</p>
 
 <figure class="image-card duel" id="sonnet" style="--width:880px">
 <div class="arena">
@@ -89,7 +89,7 @@ sitemap: false
 <div class="pair-prompt" >“Cover your entire face completely with both open palms, pause briefly, then burst both hands wide open to the sides in a joyful peek-a-boo reveal.”</div><div class="pair-prompt" hidden>“Hold both arms stiffly out sideways with bent drooping wrists like a field scarecrow and sway slowly from left to right in the wind.”</div>
 <table><thead><tr><th>Motion</th><th>Sonnet 5.5</th><th>Pepper-VLA</th></tr></thead>
 <tbody><tr><th>Peekaboo</th><td>≈ 10.1 s</td><td>3.7 s</td></tr><tr><th>Scarecrow</th><td>≈ 8.8 s</td><td>3.4 s</td></tr></tbody></table>
-<p>Pepper-VLA v7.4 logged generation time. We estimated Sonnet’s turnaround from consecutive saved responses. Each high-effort call started a new session, so the estimate includes setup time. These two runs used different setups and don’t isolate model speed.</p></details></figcaption>
+<p>For Pepper-VLA v7.4 we logged generation time. For Sonnet we estimated the time between consecutive saved responses, including the time to start a fresh session for each high-effort request.</p></details></figcaption>
 </figure>
 <figure class="image-card width-wide" id="pepper-methods" style="--width:930px">
 <button type="button" class="enlarge" aria-haspopup="dialog" aria-label="Enlarge Pepper-VLA training and architecture figure" aria-describedby="pepper-methods-caption">
@@ -104,12 +104,12 @@ sitemap: false
 <p><strong>Preference tuning.</strong> The v8 recipe uses 378 action pairs and 399 dialogue pairs. Direct preference optimization (DPO) increases the relative likelihood of the preferred program against a fixed supervised checkpoint. We mix in supervised examples to retain earlier skills.</p>
 <div class="pepper-loss" role="math" aria-label="Loss equals DPO loss plus 0.35 times the preferred program loss plus 0.50 times the replay loss"><span>ℒ = ℒ<sub>DPO</sub></span> <span>+ 0.35 ℒ<sub>preferred</sub></span> <span>+ 0.50 ℒ<sub>replay</sub></span></div>
 <p>We use <i>β</i> = 0.10 for DPO. Both supervised terms measure average negative log likelihood over target tokens.</p>
-<p><strong>Motion review.</strong> For the invisible-object subset, we screened simulated motions for collisions and reviewed them without showing the intended action. The 345 training examples cover 61 motion programs, including mirrored variants.</p>
-<p><strong>Reading the figure.</strong> The adapter adds a scaled update <i>sBA</i> to a frozen projection <i>W</i><sub>0</sub>. The compiler produces 17 channels at 25 Hz. The heatmap shows the 15 joint angles relative to the first frame, excluding the two hand-opening channels. Positive head yaw is Pepper’s left. Panel d uses v8 training examples. We retimed the poses to the ElevenLabs v4 recordings and added conversational gestures between cues. In panel e we mirrored the motion program so “your right” is the listener’s right.</p>
+<p><strong>Motion review.</strong> For the pantomime examples, we checked the simulations for collisions. Reviewers judged each gesture from the movement alone. The 345 training examples cover 61 motion programs, including mirrored variants.</p>
+<p><strong>Reading the figure.</strong> The adapter adds a scaled update <i>sBA</i> to a frozen projection <i>W</i><sub>0</sub>. The compiler produces 15 joint angles and two hand-opening signals at 25 Hz. The heatmap shows how each angle changes relative to the first frame. Positive head yaw is Pepper’s left. Panel d uses v8 training examples. We retimed the poses to the ElevenLabs v4 recordings and added conversational gestures between cues. In panel e we mirrored the motion program so “your right” is the listener’s right.</p>
 </details>
 <a class="report-link" href="/research-outlook/Pepper-VLA-Architecture.pdf?v=fa2e0a05c3" target="_blank" rel="noopener">Technical figure (PDF) ↗</a></div>
 </figcaption></figure><h4 class="research-subhead" id="context-gestures">Gestures in context</h4>
-<p>Pepper says “over here” either way. Which way it should point depends on something you told it earlier.</p>
+<p>Pepper says “over here” both times. Change which path leads back to the car park and watch Pepper point the other way.</p>
 <figure class="image-card architecture" id="speech-action" style="--width:880px">
 <div class="arena">
 <div class="talk-tabs" role="group" aria-label="Speech examples"><button type="button" data-scene="0" aria-pressed="true">Trail fork</button><button type="button" data-scene="2" aria-pressed="false">Good news</button><button type="button" data-scene="3" aria-pressed="false">Setback</button><button type="button" data-scene="4" aria-pressed="false">Directions</button></div>
@@ -134,7 +134,7 @@ sitemap: false
 </div>
 <figcaption class="caption-text">17 more Pepper-VLA motions in simulation</figcaption>
 </figure>
-<p>Now take the objects away. If I ask Pepper to play the violin, can you still tell what it’s playing when there’s no violin and no bow? These are three of the examples we’ve put together to train the next version.</p>
+<p>What gives the violin away? Watch how Pepper moves its hands as it mimes three instruments from our training set.</p>
 <figure class="image-card motion" id="pepper-music" style="--width:880px">
 <div class="motion-stage"><div class="instruments"><div><video src="/research-outlook/media/violin.mp4" poster="/research-outlook/media/violin.jpg" width="600" height="620" playsinline preload="none" aria-label="Pepper miming violin" loop muted></video><span>Violin</span></div><div><video src="/research-outlook/media/drums.mp4" poster="/research-outlook/media/drums.jpg" width="600" height="620" playsinline preload="none" aria-label="Pepper miming drums" loop muted></video><span>Drums</span></div><div><video src="/research-outlook/media/guitar.mp4" poster="/research-outlook/media/guitar.jpg" width="600" height="620" playsinline preload="none" aria-label="Pepper miming guitar" loop muted></video><span>Guitar</span></div></div></div>
 <figcaption class="caption-text motion-caption"><span>V8 training examples in simulation</span><button type="button" class="playback">Play</button></figcaption>
@@ -142,20 +142,20 @@ sitemap: false
 
 <h3 id="cdra-sr-scale" tabindex="-1">CDRA-SR scale</h3>
 
-<p>Trust scales usually ask whether a robot is reliable or competent, and this one asks what comes after that. For which tasks would you actually let it work? People watch a short Pepper demo where it makes no error, an uncorrected error or a corrected one, and then rate how far they’d deploy it, from low-risk to high-risk tasks. A retest two weeks later checks that the scale actually holds up. Everything is built and runs online, and we’re just waiting on ethics approval.</p>
+<p>Say Pepper gets something wrong, takes another look and corrects itself. What would you still trust it to do? We made three versions of the same interaction. Pepper gets the answer right, corrects a mistake or sticks with the wrong answer. People rate which tasks they’d hand over to Pepper as the stakes go up. We ask again two weeks later to see how stable those ratings are. The online study is ready and awaiting ethics approval.</p>
 
 <figure id="figure-6" class="image-card width-wide" style="--width:880px">
   <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge figure 6" aria-describedby="caption-6"><img src="/research-outlook/images/research-outlook/post-06.jpeg" alt="Six-frame storyboard of the three CDRA-SR demo arms" width="884" height="339" loading="lazy" decoding="async"></button>
-  <figcaption id="caption-6" class="caption-text">Six frames, three arms, and the only thing that changes is how Pepper handles its mistake</figcaption>
+  <figcaption id="caption-6" class="caption-text">Pepper names the object in frame four. Follow each row to see how the exchange ends.</figcaption>
 </figure>
 
 <h3 id="ada" tabindex="-1">ADA</h3>
 
-<p>ADA, short for Anticipatory Domestic Assistance, is probably the most visual thing we do. Robots are getting good at physical tasks, but sharing a home with someone takes a lot more than not bumping into things and picking stuff up, and there’s honestly no realistic setup out there to build and test how they should behave. So we rebuild real Turkish apartments from listing photos and fill them with simulated residents whose days come from diaries, and the plan is to train a stack in there that reads what a person is about to do and decides when to help and when to just stay out of the way. The whole thing is centered on healthy aging in place, and after that, the same system is meant to move into our real lab, where the robot has to physically assist people while predicting their goals and adapting to their habits across visits. <a class="slides-link" href="/sunum/" target="_blank" rel="noopener">View ADA slides ↗</a></p>
+<p>You’re getting up from the sofa. Should the robot lend you a hand or get out of your way? For ADA (Anticipatory Domestic Assistance), we rebuild Turkish apartments from listing photos and give simulated residents daily routines drawn from diaries. The idea is to train a robot to anticipate what someone’s about to do and work out when to help. Then we’ll test how it helps people with physical tasks in the lab and adapts to their habits over repeated visits. We want to make it easier for older adults to live independently at home. <a class="slides-link" href="/sunum/" target="_blank" rel="noopener">View ADA slides ↗</a></p>
 
 <figure id="figure-7" class="image-card width-wide" style="--width:706px">
   <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge figure 7" aria-describedby="caption-7"><img src="/research-outlook/images/research-outlook/post-07.gif" alt="An isometric apartment where a resident sits on the sofa while a robot tidies up behind them" width="706" height="573" loading="lazy" decoding="async"></button>
-  <figcaption id="caption-7" class="caption-text">A resident goes about their day while the robot follows a step behind and puts things back</figcaption>
+  <figcaption id="caption-7" class="caption-text">As the resident moves through the apartment, the robot puts things back in place.</figcaption>
 </figure>
 
 <figure id="figure-8" class="image-card width-wide" style="--width:880px">
@@ -169,34 +169,40 @@ sitemap: false
 
 <h3 id="fmri" tabindex="-1">Out-of-distribution reconstruction from fMRI</h3>
 
-<p>Reconstructing what someone saw from their fMRI genuinely works on natural photos now, and our <a class="paper" href="https://apertureneuro.org/article/162412-naturalistic-stimulus-reconstruction-from-fmri-a-primer-in-the-natural-scenes-dataset" target="_blank" rel="noopener">NSD primer</a> (Aperture Neuro, 2026) walks through a pipeline that does it, step by step. The catch shows up when the images get unfamiliar. In the reconstructions below, a blue square comes back as a pink gadget and a Gabor patch as a tabletop, which tells you these decoders lean on learned image priors more than on the brain itself.</p>
+<p>Of all the things we’ve managed to reconstruct from fMRI, I’m probably happiest about the stripes in the last two columns below. The person in the scanner saw a spiral and a set of concentric rings. <a class="paper" href="https://openreview.net/pdf/3ab4937eb7abf275fb4100b9e25c71d59acfafc7.pdf" target="_blank" rel="noopener">Brain-IT</a> drew a motorbike and a clock. Our model, RepeatCortex, picked up the stripes in both, although it took some liberties with the curves.</p>
 
-<figure id="figure-9" class="image-card width-wide" style="--width:874px">
-  <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge figure 9" aria-describedby="caption-9"><img src="/research-outlook/images/research-outlook/post-09.jpeg" alt="Out-of-distribution images and their Brain-Diffuser reconstructions" width="874" height="342" loading="lazy" decoding="async"></button>
-  <figcaption id="caption-9" class="caption-text">When it breaks, our Brain-Diffuser replication on the unusual images of LAION-fMRI, where the image prior wins</figcaption>
-</figure>
-
-<p>So our latest approach, RepeatCortex, tries to lean on the brain instead. It’s one vision-only model, with no captions, no language models and no switch between a photo mode and a weird-image mode, and it never trains on the unusual test images. It starts from a model of visual cortex itself, an encoder built on each voxel’s receptive field, which lets us simulate how cortex would answer tens of thousands of extra photos and patterns, so the decoder learns from much more than one person’s scans.</p>
-
-<p>From a scan, the reader pulls out what the scene means, where things are, and a rough low-level picture of brightness, color and contrast from early visual cortex. A diffusion model then draws the final image, and this is where our Hint Ladder comes in. Before it, the generator only saw that rough picture once at the very start and then basically forgot it, which is exactly how spirals turned into random textures. The Hint Ladder is a tiny side network, about a million parameters, that keeps feeding the brain’s picture into the generator at three scales on every step, strongly while the layout gets decided and more gently as the details sharpen.</p>
-
-<figure id="figure-10" class="image-card width-wide" style="--width:880px">
-  <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge figure 10" aria-describedby="caption-10"><img src="/research-outlook/images/research-outlook/post-10.png" alt="Six natural photos a participant saw in the scanner, with our reconstructions from their fMRI underneath" width="1536" height="504" loading="lazy" decoding="async"></button>
-  <figcaption id="caption-10" class="caption-text">Six picks from one participant’s held-out scans, what they saw on top and what our latest model drew back underneath</figcaption>
-</figure>
-
-<p>The unusual images are honestly the fun part. On real scans from NSD-synthetic, where <a class="paper" href="https://openreview.net/pdf/3ab4937eb7abf275fb4100b9e25c71d59acfafc7.pdf" target="_blank" rel="noopener">Brain-IT</a> turns a spiral into a motorbike or a clock, ours keeps the stripes and the overall layout. On the numbers it’s a split for now. We come out ahead on five of the eight usual metrics and behind on three of the low-level ones. And we haven’t run the Hint Ladder on real scans of unusual images yet, so the picture below is the version right before it.</p>
+<p>On this participant’s held-out NSD-synthetic scans, RepeatCortex came out ahead on five of the eight measures we used. Brain-IT did better on the other three, all measures of low-level image detail.</p>
 
 <figure id="figure-11" class="image-card width-wide" style="--width:880px">
   <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge figure 11" aria-describedby="caption-11"><img src="/research-outlook/images/research-outlook/post-11.png" alt="Unusual images from NSD-synthetic with Brain-IT reconstructions and ours from the same scans" width="1536" height="736" loading="lazy" decoding="async"></button>
-  <figcaption id="caption-11" class="caption-text">Six picked examples from one participant’s real scans of unusual images, Brain-IT in the middle and ours at the bottom</figcaption>
+  <figcaption id="caption-11" class="caption-text">Six examples from one participant’s NSD-synthetic scans. The rows show what they saw, what Brain-IT drew and what RepeatCortex drew before we added the Hint Ladder.</figcaption>
 </figure>
 
-<p>All of this is still one participant, and while the low-level side is getting close to where we want it, the meaning side still trails the best models, which train on all eight NSD participants. So next we scale to two participants and then all eight, keeping the unusual-image scans of the other six sealed until the very end.</p>
+<p>Why am I so happy about stripes? Once you’ve trained a model on enough photos, it gets pretty good at filling in the blanks. The question is how much of the picture comes from the scan. Look at the first column below. A blue square came back as a pink gadget. Our <a class="paper" href="https://apertureneuro.org/article/162412-naturalistic-stimulus-reconstruction-from-fmri-a-primer-in-the-natural-scenes-dataset" target="_blank" rel="noopener">NSD primer</a> (Aperture Neuro, 2026) walks through how reconstruction works for natural photos.</p>
+
+<figure id="figure-9" class="image-card width-wide" style="--width:874px">
+  <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge figure 9" aria-describedby="caption-9"><img src="/research-outlook/images/research-outlook/post-09.jpeg" alt="Out-of-distribution images and their Brain-Diffuser reconstructions" width="874" height="342" loading="lazy" decoding="async"></button>
+  <figcaption id="caption-9" class="caption-text">Images from LAION-fMRI above, our Brain-Diffuser reconstructions below.</figcaption>
+</figure>
+
+<p>To get more out of one person’s scans, we start by running the problem backwards. Given a picture, can we predict how that person’s visual cortex would respond? We estimate each voxel’s receptive field, the part of the visual field it responds to most strongly. That lets us simulate responses to tens of thousands of extra photos and patterns.</p>
+
+<p>RepeatCortex learns to go the other way, from brain activity back to a picture. We train a single visual decoder on real and simulated responses to both photos and abstract patterns. We set aside the unusual test images for evaluation.</p>
+
+<p>It estimates what’s in the scene and where. From early visual cortex we also get a rough map of brightness, color and contrast. In the version that drew those stripes, we gave the diffusion model that map once, at the start.</p>
+
+<p>Our latest addition, the Hint Ladder, feeds that map back in at three different scales on every step. It’s a small network, about a million parameters, and it has the most influence early on, when the layout takes shape. Here’s how it does on photos. Next we’ll see how it handles the spiral and rings in the actual scans.</p>
+
+<figure id="figure-10" class="image-card width-wide" style="--width:880px">
+  <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge figure 10" aria-describedby="caption-10"><img src="/research-outlook/images/research-outlook/post-10.png" alt="Six natural photos a participant saw in the scanner, with our reconstructions from their fMRI underneath" width="1536" height="504" loading="lazy" decoding="async"></button>
+  <figcaption id="caption-10" class="caption-text">Six photos from one participant’s held-out scans. The top row shows what they saw and the bottom row shows RepeatCortex with the Hint Ladder.</figcaption>
+</figure>
+
+<p>All the RepeatCortex results here come from one person’s scans. On measures of how well we capture the meaning of a scene, we still trail models trained on all eight participants in the Natural Scenes Dataset. We’ll train on two participants next, then all eight, saving the unusual-image scans from the other six for the final test.</p>
 
 <h3 id="bci" tabindex="-1">BCI demo for Brain Awareness Week</h3>
 
-<p>We’re also putting together a live brain-computer interface demo for Brain Awareness Week, so people can see this stuff work right in front of them. Solaris is a little flying game you play with an EEG headset, gliding with your head and firing the laser with a jaw clench, and Atelier uses the same headset to paint, stroke by stroke.</p>
+<p>In Solaris, you steer with your head and fire a laser by clenching your jaw. Switch over to Atelier and you can paint with the same EEG headset, stroke by stroke. We’re putting both demos together for Brain Awareness Week.</p>
 
 <figure id="figure-12" class="image-card width-wide" style="--width:560px">
   <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge figure 12" aria-describedby="caption-12"><img src="/research-outlook/images/research-outlook/post-12.gif" alt="Solaris, a side-scrolling flying game controlled with an EEG headset" width="560" height="378" loading="lazy" decoding="async"></button>
@@ -210,7 +216,7 @@ sitemap: false
 
 <h3 id="multiarrangement" tabindex="-1">Multiarrangement</h3>
 
-<p>Rating 52 videos one pair at a time takes 1,326 judgments. In <a href="https://multiarrangement.com/">Multiarrangement</a>, you drag similar clips close together. Place eight clips and we get <math aria-label="eight choose two equals twenty-eight"><mrow><mo>(</mo><mfrac linethickness="0"><mn>8</mn><mn>2</mn></mfrac><mo>)</mo><mo>=</mo><mn>28</mn></mrow></math> distances at once. Our open-source tool combines them into a dissimilarity matrix you can compare with brain or model data. It also works with images and audio.</p><figure class="image-card" id="ma-live" style="--width:752px">
+<p>In <a href="https://multiarrangement.com/">Multiarrangement</a>, you drag similar clips close together. Arrange eight clips once and you’ve just given us <math aria-label="eight choose two equals twenty-eight"><mrow><mo>(</mo><mfrac linethickness="0"><mn>8</mn><mn>2</mn></mfrac><mo>)</mo><mo>=</mo><mn>28</mn></mrow></math> pairwise distances. Our open-source tool picks which clips you see next and combines the distances into a dissimilarity matrix you can compare with brain or model data. You can try it with images and audio too.</p><figure class="image-card" id="ma-live" style="--width:752px">
 <div class="ma-lab">
 <div class="ma-arrange"><div class="ma-title"><span><b>a</b>Arrangement</span><span>Trial <span class="ma-sample">1</span></span></div>
 <div id="ma-arena"><button type="button" aria-label="A, blue airplane" aria-describedby="ma-drag"><img src="/research-outlook/media/arrange-0.png" draggable="false" alt=""><span>A</span></button><button type="button" aria-label="B, white airplane" aria-describedby="ma-drag"><img src="/research-outlook/media/arrange-1.png" draggable="false" alt=""><span>B</span></button><button type="button" aria-label="C, cows on grass" aria-describedby="ma-drag"><img src="/research-outlook/media/arrange-2.png" draggable="false" alt=""><span>C</span></button><button type="button" aria-label="D, cows in a field" aria-describedby="ma-drag"><img src="/research-outlook/media/arrange-3.png" draggable="false" alt=""><span>D</span></button><button type="button" aria-label="E, cat behind a door" aria-describedby="ma-drag"><img src="/research-outlook/media/arrange-4.png" draggable="false" alt=""><span>E</span></button><button type="button" aria-label="F, cat on a wall" aria-describedby="ma-drag"><img src="/research-outlook/media/arrange-5.png" draggable="false" alt=""><span>F</span></button><button type="button" aria-label="G, white sink" aria-describedby="ma-drag"><img src="/research-outlook/media/arrange-6.png" draggable="false" alt=""><span>G</span></button><button type="button" aria-label="H, round sink" aria-describedby="ma-drag"><img src="/research-outlook/media/arrange-7.png" draggable="false" alt=""><span>H</span></button></div></div>
@@ -235,13 +241,13 @@ sitemap: false
 </figure></details>
 
 <h4 class="research-subhead" id="multi-scheduling">How few trials cover every pair?</h4>
-<p>Our search beat the shortest published schedules for <strong>35 combinations of set size and trial size</strong>. In three cases we proved that no shorter schedule exists. For 52 clips shown eight at a time, the previous record was 54 trials, set in 2008.</p>
+<p>With 52 clips and eight spots per trial, we fit all 1,326 pairs into 52 trials. That’s the minimum, down from a record of 54 set in 2008. We beat the published records for <strong>35 combinations of set size and trial size</strong> and proved that three of our schedules are optimal.</p>
 <p>Let <math><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>v</mi><mo>,</mo><mi>k</mi><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></math> be the fewest trials that cover every pair of <math><mi>v</mi></math> clips in groups of <math><mi>k</mi></math>. Each clip has <math><mi>v</mi><mo>−</mo><mn>1</mn></math> possible partners and can meet at most <math><mi>k</mi><mo>−</mo><mn>1</mn></math> per trial. Counting the appearances each clip needs gives the Schönheim bound.</p>
 <div class="ma-proof">
 <div><math display="block" aria-label="Schönheim lower bound. Round up the number of partners per clip divided by the number of other clips per trial, multiply by v over k and round up again."><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>v</mi><mo>,</mo><mi>k</mi><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mo>≥</mo><mrow><mo>⌈</mo><mfrac><mrow><mi>v</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo>·</mo><mrow><mo>⌈</mo><mfrac><mrow><mi>v</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>⌉</mo></mrow><mo>⌉</mo></mrow></math></div>
 <div><math display="block" aria-label="For 52 clips shown eight at a time, the lower bound is 52 trials."><mrow><mi>C</mi><mo stretchy="false">(</mo><mn>52</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mo>≥</mo><mrow><mo>⌈</mo><mfrac><mrow><mn>52</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>·</mo><mrow><mo>⌈</mo><mfrac><mrow><mn>51</mn></mrow><mrow><mn>7</mn></mrow></mfrac><mo>⌉</mo></mrow><mo>⌉</mo></mrow><mo>=</mo><mn>52</mn></math></div>
 </div>
-<p>Can we actually do it in 52? Using simulated annealing, we swapped clips between trials until all 1,326 pairs were covered. The schedule meets the bound, so <strong><math aria-label="The minimum is exactly 52 trials."><mrow><mi>C</mi><mo stretchy="false">(</mo><mn>52</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mo>=</mo><mn>52</mn></math></strong>.</p>
+<p>How did we fit them all into 52 trials? Using simulated annealing, we swapped clips between trials until all 1,326 pairs were covered. The schedule meets the bound, so <strong><math aria-label="The minimum is exactly 52 trials."><mrow><mi>C</mi><mo stretchy="false">(</mo><mn>52</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mo>=</mo><mn>52</mn></math></strong>.</p>
 <figure id="pair-design" class="image-card" style="--width:800px" aria-label="Pair counts in two schedules for 52 clips">
 <div class="ma-panels">
 <div class="ma-panel">
@@ -281,7 +287,7 @@ sitemap: false
 
 <h3 id="sescape" tabindex="-1">Sescape</h3>
 
-<p>Sescape (no, I didn’t pick the name) is our take on the audio side of AI, an industry R&amp;D project (TÜBİTAK 1507). You tell it how you feel or where you’d like to be, and it builds a sound scene just for you. It writes a personalized sound story first, then pulls a background bed and the small detail sounds that make it feel lived in from a licensed library of tens of thousands of recordings.</p>
+<p>Tell Sescape how you feel or where you’d like to be. It writes you a short story, then builds the scene in sound, layer by layer, drawing on a licensed library of tens of thousands of recordings. We’re developing Sescape as an industry R&amp;D project (TÜBİTAK 1507).</p>
 
 <figure id="figure-15" class="image-card width-wide" style="--width:880px">
   <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge figure 15" aria-describedby="caption-15"><img src="/research-outlook/images/research-outlook/post-15.jpg" alt="A few words about how you feel become a layered sound journey in Sescape" width="2400" height="1377" loading="lazy" decoding="async"></button>
@@ -301,7 +307,7 @@ sitemap: false
 
 <h3 id="also-cooking" tabindex="-1">Temporal coherence</h3>
 
-<p>We use encoding models to study how the brain represents temporal coherence. What changes when you see the same action with its frames out of order? The project is on pause for now, but we plan to submit our work to CCN 2027 next summer.</p>
+<p>What changes in the brain when you shuffle the frames of an action? We use encoding models to study how the brain represents temporal coherence. The project is on pause for now. We plan to submit our work to CCN 2027 next summer.</p>
 
 <figure class="image-card motion demo" id="temporal-coherence" style="--width:880px">
 <div class="arena"><div class="versus"><div>Original order</div><div>Shuffled blocks</div></div>
@@ -353,8 +359,8 @@ sitemap: false
 <figcaption>These poses are schematic. A real push also depends on friction and where the pusher touches the block.</figcaption>
 </figure>
 <h4 class="research-subhead" id="research-direction">What we’re trying to do</h4>
-<p>We want to post-train an LLM as a hierarchical world model. At the <strong>plan level</strong>, it would predict which subgoals lead to the desired outcome. At the <strong>step level</strong>, it would check each proposed action against the next subgoal before acting.</p>
-<p>When a prediction fails, can the model choose one test that reveals which rule changed, then use that discovery in a new situation?</p>
+<p>We want to post-train an LLM as a hierarchical world model. At the <strong>plan level</strong>, it would work out which sequence of subgoals gets you to the outcome you want. At the <strong>step level</strong>, it would predict where each action takes you and check that against the next subgoal.</p>
+<p>The part we’re most curious about is what happens when a prediction fails. Can the model pick one test that tells it which rule changed, then use what it learned in a new situation?</p>
 <section id="model-notes" aria-labelledby="transfer-heading">
 <h4 class="research-subhead" id="transfer-heading">Equations and transfer tests</h4>
 <p>Starting from the same state <i>s</i><sub>t</sub>, we’d predict the outcome of a plan <i>u</i> spanning <i>k</i> actions and the immediate effect of its first action <i>a</i><sub>t</sub>.</p>
@@ -363,7 +369,7 @@ sitemap: false
 <div><dt>Single step</dt><dd><i>p</i>(<i>s</i><sub>t+1</sub> | <i>s</i><sub>t</sub>, <i>a</i><sub>t</sub>)</dd></div>
 </dl>
 <h5>Which rule changed?</h5>
-<p>A parcel meant for bin A lands in B. We can’t see the label. Did the kiosk print the wrong one, or did the courier misread it?</p>
+<p>A parcel meant for bin A lands in B. The label is hidden. Did the kiosk print the wrong letter, or did the courier misread it?</p>
 <figure class="delivery" id="delivery" aria-label="Two explanations for the same delivery">
 <div class="delivery-tabs" role="group" aria-label="Possible cause">
 <button type="button" aria-pressed="true" data-cause="kiosk">Kiosk changed</button>
@@ -439,7 +445,7 @@ sitemap: false
 
 <h3 id="pepper-friends" tabindex="-1">Pepper-friends</h3>
 
-<p>Can you get close to a robot the way you get close to a stranger? To find out, we run the <a class="paper" href="https://journals.sagepub.com/doi/10.1177/0146167297234003" target="_blank" rel="noopener">Fast Friends procedure</a>, where two partners take turns on questions that get more personal as they go, only here one of the partners is Pepper. Its answers used to be scripted, and now they’re generated live, so it actually responds to what you just shared. It’s deployed and collecting data as we speak.</p>
+<p>How close can you get to Pepper over the course of a conversation? We’re running the <a class="paper" href="https://journals.sagepub.com/doi/10.1177/0146167297234003" target="_blank" rel="noopener">Fast Friends procedure</a>, where you and Pepper take turns answering increasingly personal questions. Pepper now comes up with its answers as you talk, so it can pick up on something you’ve just shared. We’re collecting data as we speak.</p>
 
 <figure id="figure-3" class="image-card width-wide" style="--width:880px">
   <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge figure 3" aria-describedby="caption-3"><img src="/research-outlook/images/research-outlook/post-03.png" alt="Pepper-friends · the Fast Friends procedure with a robot partner" width="1344" height="578" loading="lazy" decoding="async"></button>
@@ -448,9 +454,9 @@ sitemap: false
 
 <h3 id="bridge" tabindex="-1">Bridge</h3>
 
-<p>Bridge is about the week between therapy sessions. CBT usually happens once a week, which leaves clients basically on their own with their homework for the other six days, and that’s exactly where motivation tends to slip. So instead of building yet another app and hoping people like it, we’re co-designing an AI-supported platform together with both sides, with surveys and interviews of CBT therapists and clients shaping what goes in, and prototypes tested with them round after round. It’s slowed down for now, but it’s very much the kind of system solution I was talking about on page one.</p>
+<p>Bridge is about the six days between therapy sessions. What helps you keep up with the exercises you agreed on with your therapist? We’re building an AI-assisted platform with cognitive behavioral therapists and their clients. Surveys and interviews shape what we build. Both groups try each prototype and tell us what to change. Work on Bridge has slowed for now.</p>
 
 <figure id="figure-17" class="image-card width-wide" style="--width:880px">
   <button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge figure 17" aria-describedby="caption-17"><img src="/research-outlook/images/research-outlook/post-17.jpg" alt="The Bridge therapist screen building a homework set and the client screen working through it, joined by a bridge of six days between sessions" width="2400" height="1410" loading="lazy" decoding="async"></button>
-  <figcaption id="caption-17" class="caption-text">Screens from Bridge’s own site, the therapist on the left and the client on the right</figcaption>
+  <figcaption id="caption-17" class="caption-text">Bridge’s therapist view on the left and client view on the right.</figcaption>
 </figure>
